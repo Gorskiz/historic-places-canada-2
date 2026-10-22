@@ -92,19 +92,6 @@
 .app .data-table th { background: var(--ink); }
 .app .data-table td { font-size: .8125rem; }
 .app .data-table-wrapper { overflow-x: auto; }
-.app .map-page { height: calc(100dvh - 140px); min-height: 450px; }
-.app .map-overlay-control { top: 1.5rem; max-width: 540px; }
-.app .map-page .search-container { border-radius: 0; background: var(--paper); border: 1px solid #a9a599; padding: .5rem 1rem; box-shadow: 0 4px 15px #29292118; backdrop-filter: none; }
-.app .map-page .search-container:focus-within { transform: none; outline: 2px solid var(--red); outline-offset: 2px; }
-.app .map-page .search-input { padding: .5rem 0; border: none; min-width: 0; font-size: .875rem; min-height: 44px; }
-.app .map-page .search-input:focus { outline: none; }
-.app .result-count-badge { background: var(--red); border-radius: 0; box-shadow: none; }
-.app .map-loading-overlay { background: #f7f4eddd; }
-.app .leaflet-popup-content-wrapper, .app .view-details-btn { border-radius: 0; }
-.app .leaflet-popup-content { font-family: var(--body-font); }
-.app .popup-info h3 { font-family: var(--display-font); }
-.app .marker-cluster-small, .app .marker-cluster-medium, .app .marker-cluster-large { background: #bf2b2430; }
-.app .marker-cluster-small div, .app .marker-cluster-medium div, .app .marker-cluster-large div { background: var(--red); color: var(--white); }
 @media (max-width: 1000px) { .app .results-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .app .about-section { column-gap: 2rem; } }
 @media (max-width: 700px) {
   .app .search-page, .app .about-page, .app .place-detail { padding-block: 2.5rem 3.5rem; }
