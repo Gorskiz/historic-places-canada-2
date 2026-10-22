@@ -1,83 +1,36 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
+* { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
-  --red: #dc143c;
-  --red-dark: #a00020;
-  --red-light: #ff6b8a;
-  --white: #ffffff;
-  --black: #000000;
-  --gray-100: #f5f5f5;
-  --gray-200: #e5e5e5;
-  --gray-300: #d4d4d4;
-  --gray-700: #404040;
-  --gray-800: #262626;
-  --gray-900: #171717;
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
-  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
-  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.1);
+  color-scheme: light;
+  --red: #bf2b24; --red-dark: #942019; --red-light: #f0d4cb;
+  --paper: #f7f4ed; --surface: #eeebe3; --ink: #292921; --muted: #68665d; --line: #d6d2c7;
+  --white: #fffdf8; --black: #292921;
+  --gray-100: #eeebe3; --gray-200: #e2ded4; --gray-300: #c9c5b9; --gray-400: #9a978d; --gray-700: #68665d; --gray-800: #424239; --gray-900: #292921;
+  --display-font: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --body-font: 'Helvetica Neue', Arial, sans-serif;
+  --gutter: clamp(1.25rem, 4.5vw, 5rem); --space-s: 1rem; --space-m: 1.5rem; --space-l: 2.5rem; --space-xl: 4rem; --space-2xl: clamp(4rem, 8vw, 8rem);
+  --ease-out: cubic-bezier(.22,1,.36,1); --dur-fast: 180ms; --dur-base: 400ms;
+  --shadow-sm: none; --shadow-md: none; --shadow-lg: none; --shadow-xl: none;
 }
+html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
+body { font-family: var(--body-font); background: var(--paper); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--red); color: var(--white); }
+a { color: var(--red); text-decoration: none; text-underline-offset: .25em; }
+a:hover { text-decoration: underline; }
+button, input, select, textarea { font: inherit; }
+button, a, input, select { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+button:disabled { cursor: wait; }
+img { display: block; max-width: 100%; height: auto; }
+svg { flex-shrink: 0; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+code, pre { font-family: 'Cascadia Code', Consolas, monospace; }
+.container { width: 100%; max-width: 1600px; margin-inline: auto; padding-inline: var(--gutter); }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 5px; }
+.eyebrow { display: block; font-size: .6875rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.button { display: inline-flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 1rem 1.5rem; min-height: 50px; background: var(--red); color: var(--white); border: 1px solid var(--red); font-size: .875rem; }
+.button:hover { background: var(--red-dark); color: var(--white); text-decoration: none; }
+.text-link { display: inline-flex; align-items: center; gap: 1.5rem; min-height: 44px; font-size: .875rem; border-bottom: 1px solid currentColor; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  line-height: 1.6;
-  color: var(--gray-900);
-  overflow-x: hidden;
-}
-
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
-}
-
-a {
-  color: var(--red);
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-a:hover {
-  text-decoration: underline;
-  color: var(--red-dark);
-}
-
-button {
-  font-family: inherit;
-}
-
-img {
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-
-.container {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
-}
-
-@media (max-width: 768px) {
-  .container {
-    padding: 0 1rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .container {
-    padding: 0 0.75rem;
-  }
-}
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }

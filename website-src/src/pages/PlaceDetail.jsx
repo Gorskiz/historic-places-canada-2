@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { MapContainer, TileLayer, Marker } from 'react-leaflet'
 import { config } from '../config'
 import SEO from '../components/SEO'
+import '../components/mapSetup'
 import './PlaceDetail.css'
 
 function PlaceDetail({ language }) {
@@ -12,6 +13,16 @@ function PlaceDetail({ language }) {
   const [error, setError] = useState(null)
   const [expandedImage, setExpandedImage] = useState(null)
   const [disclaimerOpen, setDisclaimerOpen] = useState(false)
+  const imageDialog = useRef(null)
+
+  useEffect(() => {
+    if (!expandedImage || !imageDialog.current) return
+    const dialog = imageDialog.current
+    const overflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    dialog.showModal()
+    return () => { document.body.style.overflow = overflow }
+  }, [expandedImage])
 
   useEffect(() => {
     const url = `${config.endpoints.place(id)}?lang=${language}`;
@@ -46,7 +57,7 @@ function PlaceDetail({ language }) {
       coordinates: 'Coordinates',
       download: 'Download',
       downloadAll: 'Download All',
-      disclaimerTitle: 'Important Notice About These Records Originally From historicplaces.ca',
+      disclaimerTitle: 'About these archived records',
       disclaimerSummary: 'The records on this site may be incomplete, outdated, or contain inaccuracies.',
       disclaimerToggleOpen: 'Read full disclaimer',
       disclaimerToggleClose: 'Hide disclaimer',
@@ -71,7 +82,7 @@ function PlaceDetail({ language }) {
       coordinates: 'Coordonnées',
       download: 'Télécharger',
       downloadAll: 'Tout télécharger',
-      disclaimerTitle: 'Avis important concernant ces dossiers originaux de historicplaces.ca',
+      disclaimerTitle: 'À propos de ces archives',
       disclaimerSummary: 'Les dossiers sur ce site peuvent être incomplets, obsolètes ou contenir des inexactitudes.',
       disclaimerToggleOpen: 'Lire l\'avis complet',
       disclaimerToggleClose: 'Masquer l\'avis',
@@ -159,6 +170,7 @@ function PlaceDetail({ language }) {
   return (
     <div className="place-detail">
       <SEO
+        lang={language}
         title={`${place.name} - Historic Places Canada`}
         description={description.substring(0, 155) || place.name}
         image={images.length > 0 ? (images[0].r2_url || images[0].url) : undefined}
@@ -192,24 +204,26 @@ function PlaceDetail({ language }) {
         <Link to="/search" className="back-link">{t.back}</Link>
 
         <h1>{place.name}</h1>
+        <p className="record-location">{[place.municipality, place.province].filter(Boolean).join(' / ')}</p>
 
         {images.length > 0 && (
           <div className={`images-gallery ${galleryClass}`}>
             {images.map((img, idx) => (
+              <button key={idx} type="button" className="image-trigger" onClick={() => setExpandedImage(img)} aria-label={`${language === 'en' ? 'Enlarge photograph' : 'Agrandir la photographie'} ${idx + 1}`}>
               <img
-                key={idx}
                 src={img.r2_url || img.url}
                 alt={img.alt || place.name}
                 className="place-image"
-                onClick={() => setExpandedImage(img)}
+                loading={idx > 0 ? 'lazy' : 'eager'}
               />
+              </button>
             ))}
           </div>
         )}
 
         {expandedImage && (
-          <div className="image-overlay" onClick={() => setExpandedImage(null)}>
-            <button className="close-btn" onClick={() => setExpandedImage(null)}>&times;</button>
+          <dialog ref={imageDialog} className="image-overlay" aria-label={language === 'en' ? 'Archive photograph' : 'Photographie d’archive'} onCancel={() => setExpandedImage(null)} onClick={() => setExpandedImage(null)}>
+            <button className="close-btn" aria-label={language === 'en' ? 'Close photograph' : 'Fermer la photographie'} onClick={() => setExpandedImage(null)}>&times;</button>
             <div className="overlay-content" onClick={e => e.stopPropagation()}>
               <img
                 src={expandedImage.r2_url || expandedImage.url}
@@ -226,7 +240,7 @@ function PlaceDetail({ language }) {
                 </button>
               </div>
             </div>
-          </div>
+          </dialog>
         )}
 
         {place.latitude && place.longitude && (
@@ -314,11 +328,11 @@ function PlaceDetail({ language }) {
               </svg>
             </div>
             <div className="disclaimer-text-block">
-              <h4 className="disclaimer-title">{t.disclaimerTitle}</h4>
+              <h2 className="disclaimer-title">{t.disclaimerTitle}</h2>
               <p className="disclaimer-summary">{t.disclaimerSummary}</p>
             </div>
           </div>
-          <button className="disclaimer-toggle" onClick={() => setDisclaimerOpen(prev => !prev)}>
+          <button className="disclaimer-toggle" aria-expanded={disclaimerOpen} onClick={() => setDisclaimerOpen(prev => !prev)}>
             <span>{disclaimerOpen ? t.disclaimerToggleClose : t.disclaimerToggleOpen}</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={disclaimerOpen ? 'chevron-up' : ''}>
               <polyline points="6 9 12 15 18 9"></polyline>

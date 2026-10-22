@@ -19,7 +19,7 @@ function About({ language }) {
   const text = {
     en: {
       title: 'About This Project',
-      subtitle: '🌟 This is an open source community project',
+      subtitle: 'An independent, open source community project',
       crisis: 'The Crisis',
       crisisText: `In early 2026, Parks Canada announced the closure of HistoricPlaces.ca, citing the "end of technological life" for their 15-year-old database system. While the system may be outdated, the data it contains is irreplaceable - over ${stats?.totalPlaces?.toLocaleString() || '11,000'} historic places across Canada, representing our collective cultural heritage.`,
       problem: 'The Problem',
@@ -69,7 +69,7 @@ function About({ language }) {
     },
     fr: {
       title: 'À propos de ce projet',
-      subtitle: '🌟 Ceci est un projet communautaire open source',
+      subtitle: 'Un projet communautaire indépendant et open source',
       crisis: 'La crise',
       crisisText: `Au début de 2026, Parcs Canada a annoncé la fermeture de LieuxPatrimoniaux.ca, citant la "fin de vie technologique" de leur système de base de données vieux de 15 ans. Bien que le système puisse être obsolète, les données qu'il contient sont irremplaçables - plus de ${stats?.totalPlaces?.toLocaleString() || '11 000'} lieux historiques à travers le Canada, représentant notre patrimoine culturel collectif.`,
       problem: 'Le problème',
@@ -124,6 +124,7 @@ function About({ language }) {
   return (
     <div className="about-page">
       <SEO
+        lang={language}
         title={language === 'en' ? 'About - Historic Places Canada' : 'À propos - Lieux patrimoniaux du Canada'}
         description={language === 'en'
           ? 'Learn about our community-led open source project to preserve over 11,000 historic places across Canada.'

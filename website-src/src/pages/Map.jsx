@@ -4,23 +4,10 @@ import MarkerClusterGroup from 'react-leaflet-cluster'
 import { Link } from 'react-router-dom'
 import { config } from '../config'
 import SEO from '../components/SEO'
-import 'leaflet/dist/leaflet.css'
+
 import './Map.css'
 
-// Fix for default marker icon in React-Leaflet
-import L from 'leaflet'
-import icon from 'leaflet/dist/images/marker-icon.png'
-import iconShadow from 'leaflet/dist/images/marker-shadow.png'
-
-let DefaultIcon = L.icon({
-  iconUrl: icon,
-  shadowUrl: iconShadow,
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
-  popupAnchor: [1, -34],
-})
-
-L.Marker.prototype.options.icon = DefaultIcon
+import '../components/mapSetup'
 
 function Map({ language }) {
   const [places, setPlaces] = useState([])
@@ -83,7 +70,9 @@ function Map({ language }) {
 
   return (
     <div className="map-page">
+      <h1 className="sr-only">{t.title}</h1>
       <SEO
+        lang={language}
         title={language === 'en' ? 'Interactive Map - Historic Places Canada' : 'Carte interactive - Lieux patrimoniaux du Canada'}
         description={language === 'en'
           ? 'Explore historic places across Canada on an interactive map. Discover heritage sites near you.'
@@ -93,11 +82,12 @@ function Map({ language }) {
       {/* Floating Search Control */}
       <div className="map-overlay-control">
         <div className="search-container">
-          <span className="search-icon">🔍</span>
+          <svg className="search-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="10.5" cy="10.5" r="7" /><path d="m16 16 5 5" /></svg>
           <input
             type="text"
             className="search-input"
             placeholder={t.searchPlaceholder}
+            aria-label={t.searchPlaceholder}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />

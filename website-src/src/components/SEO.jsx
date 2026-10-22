@@ -20,7 +20,7 @@ export default function SEO({
             {/* Standard Metadata */}
             <title>{fullTitle}</title>
             <meta name="description" content={description} />
-            <html lang={lang} />
+            <html lang={`${lang}-CA`} />
 
             {/* Open Graph / Facebook */}
             <meta property="og:type" content={type} />
@@ -37,7 +37,7 @@ export default function SEO({
             <meta name="twitter:image" content={imageUrl} />
 
             {/* Other */}
-            <meta name="theme-color" content="#a00020" />
+            <meta name="theme-color" content="#bf2b24" />
             <link rel="canonical" href={currentUrl} />
         </Helmet>
     );

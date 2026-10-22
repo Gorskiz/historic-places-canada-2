@@ -33,7 +33,7 @@ function Search({ language }) {
   })
 
   const [results, setResults] = useState([])
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(true)
   const [offset, setOffset] = useState(0)
   const [hasMore, setHasMore] = useState(true)
   const [totalResults, setTotalResults] = useState(0)
@@ -293,7 +293,7 @@ function Search({ language }) {
         random: 'Random'
       },
       noImage: 'No image available',
-      disclaimerTitle: 'Important Notice About These Records Originally From historicplaces.ca',
+      disclaimerTitle: 'About these archived records',
       disclaimerSummary: 'The records on this site may be incomplete, outdated, or contain inaccuracies.',
       disclaimerToggleOpen: 'Read full disclaimer',
       disclaimerToggleClose: 'Hide disclaimer',
@@ -332,7 +332,7 @@ function Search({ language }) {
         random: 'Aléatoire'
       },
       noImage: 'Aucune image disponible',
-      disclaimerTitle: 'Avis important concernant ces dossiers originaux de historicplaces.ca',
+      disclaimerTitle: 'À propos de ces archives',
       disclaimerSummary: 'Les dossiers sur ce site peuvent être incomplets, obsolètes ou contenir des inexactitudes.',
       disclaimerToggleOpen: 'Lire l\'avis complet',
       disclaimerToggleClose: 'Masquer l\'avis',
@@ -351,6 +351,7 @@ function Search({ language }) {
   return (
     <div className="search-page">
       <SEO
+        lang={language}
         title={language === 'en' ? 'Search Historic Places - Canada' : 'Rechercher des lieux patrimoniaux - Canada'}
         description={language === 'en'
           ? 'Search and discover historic places across Canada. Filter by province, municipality, theme, and more.'
@@ -358,7 +359,8 @@ function Search({ language }) {
         }
       />
       <div className="container">
-        <h2>{t.title}</h2>
+        <span className="eyebrow">{language === 'en' ? 'The register / Find your next story' : 'Le registre / Votre prochaine découverte'}</span>
+        <h1>{t.title}</h1>
 
         <div className="search-controls">
           <div className="main-search-bar">
@@ -366,11 +368,14 @@ function Search({ language }) {
               type="text"
               className="search-input"
               placeholder={t.searchPlaceholder}
+              aria-label={t.searchPlaceholder}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
             <button
               className={`advanced-toggle ${showAdvanced ? 'active' : ''}`}
+              aria-expanded={showAdvanced}
+              aria-controls="advanced-filter-panel"
               onClick={() => setShowAdvanced(!showAdvanced)}
             >
               {t.advanced}
@@ -378,14 +383,14 @@ function Search({ language }) {
             </button>
           </div>
 
-          <div className={`advanced-filters ${showAdvanced ? 'open' : ''}`}>
+          <div id="advanced-filter-panel" className={`advanced-filters ${showAdvanced ? 'open' : ''}`}>
             <div className="filters-grid">
 
               {/* Province */}
               <div className="filter-group">
-                <label>{t.province}</label>
+                <label htmlFor="filter-province">{t.province}</label>
                 <select
-                  value={filters.province}
+                  id="filter-province" value={filters.province}
                   onChange={(e) => handleFilterChange('province', e.target.value)}
                   className="filter-select"
                 >
@@ -413,9 +418,9 @@ function Search({ language }) {
 
               {/* Type */}
               <div className="filter-group">
-                <label>{t.type}</label>
+                <label htmlFor="filter-type">{t.type}</label>
                 <select
-                  value={filters.type}
+                  id="filter-type" value={filters.type}
                   onChange={(e) => handleFilterChange('type', e.target.value)}
                   className="filter-select"
                 >
@@ -428,10 +433,10 @@ function Search({ language }) {
 
               {/* Municipality */}
               <div className="filter-group">
-                <label>{t.municipality}</label>
+                <label htmlFor="filter-municipality">{t.municipality}</label>
                 <input
                   type="text"
-                  value={filters.municipality}
+                  id="filter-municipality" value={filters.municipality}
                   onChange={(e) => handleFilterChange('municipality', e.target.value)}
                   className="filter-input"
                   placeholder={t.municipality}
@@ -440,9 +445,9 @@ function Search({ language }) {
 
               {/* Theme */}
               <div className="filter-group">
-                <label>{t.theme}</label>
+                <label htmlFor="filter-theme">{t.theme}</label>
                 <select
-                  value={filters.theme}
+                  id="filter-theme" value={filters.theme}
                   onChange={(e) => handleFilterChange('theme', e.target.value)}
                   className="filter-select"
                 >
@@ -455,10 +460,10 @@ function Search({ language }) {
 
               {/* Architect */}
               <div className="filter-group">
-                <label>{t.architect}</label>
+                <label htmlFor="filter-architect">{t.architect}</label>
                 <input
                   type="text"
-                  value={filters.architect}
+                  id="filter-architect" value={filters.architect}
                   onChange={(e) => handleFilterChange('architect', e.target.value)}
                   className="filter-input"
                   placeholder={t.architect}
@@ -474,7 +479,7 @@ function Search({ language }) {
                     value={filters.min_year}
                     onChange={(e) => handleFilterChange('min_year', e.target.value)}
                     className="filter-input"
-                    placeholder="Min"
+                    placeholder="Min" aria-label={t.minYear}
                   />
                   <span>-</span>
                   <input
@@ -482,7 +487,7 @@ function Search({ language }) {
                     value={filters.max_year}
                     onChange={(e) => handleFilterChange('max_year', e.target.value)}
                     className="filter-input"
-                    placeholder="Max"
+                    placeholder="Max" aria-label={t.maxYear}
                   />
                 </div>
               </div>
@@ -508,11 +513,11 @@ function Search({ language }) {
                 </svg>
               </div>
               <div className="disclaimer-text-block">
-                <h4 className="disclaimer-title">{t.disclaimerTitle}</h4>
+                <h2 className="disclaimer-title">{t.disclaimerTitle}</h2>
                 <p className="disclaimer-summary">{t.disclaimerSummary}</p>
               </div>
             </div>
-            <button className="disclaimer-toggle" onClick={() => setDisclaimerOpen(prev => !prev)}>
+            <button className="disclaimer-toggle" aria-expanded={disclaimerOpen} onClick={() => setDisclaimerOpen(prev => !prev)}>
               <span>{disclaimerOpen ? t.disclaimerToggleClose : t.disclaimerToggleOpen}</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={disclaimerOpen ? 'chevron-up' : ''}>
                 <polyline points="6 9 12 15 18 9"></polyline>
@@ -539,16 +544,16 @@ function Search({ language }) {
         </div>
 
         <div className="search-header-row">
-          <div className="results-count">
+          <div className="results-count" aria-live="polite" role="status">
             {loading && results.length === 0 ? '' : `${results.length} ${t.of} ${totalResults} ${t.results}`}
           </div>
 
           <div className="sort-controls">
-            <label>{t.sortBy}:</label>
+            <label htmlFor="search-sort">{t.sortBy}:</label>
             <select
               value={filters.sort}
               onChange={(e) => handleFilterChange('sort', e.target.value)}
-              className="sort-select"
+              className="sort-select" id="search-sort"
             >
               <option value="name_asc">{t.sortOptions.name_asc}</option>
               <option value="name_desc">{t.sortOptions.name_desc}</option>

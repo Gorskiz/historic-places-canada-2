@@ -1,0 +1,157 @@
+/* The shared journal system follows route styles so every view uses one visual language. */
+.app .search-page, .app .about-page, .app .place-detail, .app .api-docs-page { background: var(--paper); }
+.app .search-page, .app .about-page, .app .place-detail { padding-block: 3.5rem 5rem; }
+.app .search-page > .container > h1, .app .about-page h1, .app .place-detail h1, .app .api-docs-header h1 { font: 400 clamp(2.75rem, 5.8vw, 6rem)/1.06 var(--display-font); letter-spacing: -.05em; color: var(--ink); text-align: left; margin-bottom: 2rem; max-width: 1050px; }
+.app .search-page > .container > .eyebrow, .app .about-page > .container > .eyebrow, .app .place-detail .record-location { color: var(--red); margin-bottom: 1rem; }
+.app .search-controls { max-width: none; margin: 0 0 2rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 0; box-shadow: none; background: var(--white); }
+.app .search-page .search-input { padding: .875rem 1rem; border: 1px solid #a9a599; border-radius: 0; background: var(--paper); color: var(--ink); font-size: 1rem; min-width: 0; min-height: 54px; }
+.app .advanced-toggle { border: 1px solid var(--red); border-radius: 0; background: var(--red); color: var(--white); font-size: .8125rem; }
+.app .advanced-toggle:hover, .app .advanced-toggle.active { background: var(--red-dark); color: var(--white); }
+.app .advanced-filters:not(.open) { display: none; }
+.app .advanced-filters.open { max-height: none; transition: none; }
+.app .filters-grid { gap: 1.25rem; }
+.app .filter-group label { font-size: .6875rem; font-weight: 600; letter-spacing: .05em; color: var(--muted); }
+.app .filter-select, .app .filter-input, .app .sort-select { border: 1px solid #a9a599; border-radius: 0; background: var(--paper); color: var(--ink); min-height: 44px; font-size: .875rem; }
+.app .filter-select:focus, .app .filter-input:focus, .app .sort-select:focus, .app .search-input:focus { outline: 2px solid var(--red); outline-offset: 2px; }
+.app .clear-btn { border-radius: 0; box-shadow: none; min-height: 44px; }
+.app .search-header-row { border-block: 1px solid var(--line); padding-block: 1rem; margin-block: 2rem; }
+.app .results-count { color: var(--muted); font-size: .8125rem; }
+.app .results-count strong { color: var(--ink); }
+.app .sort-controls label { font-size: .75rem; color: var(--muted); }
+.app .results-grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 3rem 2rem; }
+.app .result-card { border: 0; border-radius: 0; background: transparent; box-shadow: none; overflow: visible; transition: none; }
+.app .result-card:hover { transform: none; box-shadow: none; text-decoration: none; }
+.app .result-card-image { aspect-ratio: 4/3; height: auto; overflow: hidden; background: var(--surface); }
+.app .result-card-image img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.7); transition: transform var(--dur-base) var(--ease-out); }
+.app .result-card:hover img { transform: scale(1.035); }
+.app .result-card-content { padding: 1.25rem 0 0; border-top: 1px solid var(--line); margin-top: .5rem; }
+.app .result-card-content h3 { font: 400 1.65rem/1.15 var(--display-font); color: var(--ink); letter-spacing: -.025em; margin-bottom: .75rem; }
+.app .result-card:hover h3 { color: var(--red); }
+.app .result-card-content .location { font-size: .75rem; color: var(--muted); }
+.app .result-card-content .type { font-size: .625rem; color: var(--red); background: transparent; padding: 0; border-radius: 0; margin-top: .75rem; }
+.app .no-image-placeholder { height: 100%; color: var(--muted); background: var(--surface); }
+.app .loading-more, .app .no-results, .app .loading, .app .error { padding-block: 3rem; color: var(--muted); }
+.app .disclaimer-card { background: var(--surface); border: 1px solid var(--line); border-left: 2px solid var(--red); border-radius: 0; padding: 1.25rem 1.5rem; margin: 0; max-width: none; box-shadow: none; }
+.app .disclaimer-icon { background: transparent; color: var(--red); width: 25px; min-width: 25px; height: 25px; }
+.app .disclaimer-title { font-family: var(--body-font); font-size: .8125rem; color: var(--ink); }
+.app .disclaimer-summary { font-size: .75rem; color: var(--muted); }
+.app .disclaimer-toggle { color: var(--red); font-size: .75rem; min-height: 44px; padding-block: .5rem; }
+.app .disclaimer-details, .app .disclaimer-item, .app .disclaimer-source { border-color: var(--line); }
+.app .disclaimer-item-title { color: var(--ink); }
+.app .disclaimer-item p, .app .disclaimer-source { color: var(--muted); }
+.app .disclaimer-source { margin-top: .5rem; padding-top: .5rem; font-size: .625rem; }
+.app .about-subtitle { margin: -1rem 0 3rem; padding: 0; color: var(--red); background: transparent; border-radius: 0; transform: none; text-align: left; font-size: 1rem; }
+.app .about-section { max-width: none; display: grid; grid-template-columns: minmax(180px, .7fr) 2fr; gap: 1rem 4rem; margin: 0; padding-block: 2.5rem; border-top: 1px solid var(--line); }
+.app .about-section h2 { grid-column: 1; grid-row: 1 / span 10; font: 400 1.9rem/1.1 var(--display-font); color: var(--ink); margin: 0; letter-spacing: -.035em; }
+.app .about-section > :not(h2) { grid-column: 2; max-width: 720px; }
+.app .about-section p { font-size: .9375rem; line-height: 1.8; margin: 0; }
+.app .about-section ul { margin: 0; font-size: .875rem; }
+.app .github-button { justify-self: start; background: var(--red); color: var(--white); border: 0; border-radius: 0; box-shadow: none; padding: .875rem 1.5rem; font-size: .8125rem; transform: none; }
+.app .github-button:hover { background: var(--red-dark); transform: none; box-shadow: none; }
+.app .place-detail > .container { max-width: 1400px; }
+.app .place-detail .back-link { font-size: .75rem; margin-bottom: 2rem; }
+.app .place-detail .record-location { font-size: .6875rem; text-transform: uppercase; letter-spacing: .1em; }
+.app .images-gallery { gap: 1.25rem; margin-bottom: 4rem; }
+.app .image-trigger { appearance: none; border: 0; background: var(--surface); padding: .75rem; overflow: hidden; display: flex; align-items: center; justify-content: center; min-width: 0; }
+.app .image-trigger .place-image { width: 100%; height: 100%; max-height: 550px; border-radius: 0; box-shadow: none; object-fit: contain; background: transparent; }
+.app .gallery-single .image-trigger { width: 100%; }
+.app .gallery-double .image-trigger { width: calc(50% - .625rem); }
+.app .gallery-multi .image-trigger { flex: 1 1 280px; max-width: 100%; }
+.app .place-image:hover { box-shadow: none; transform: none; }
+.app .content-section, .app .place-detail .map-section { display: grid; grid-template-columns: minmax(180px,.7fr) 2fr; gap: 1.5rem 3rem; border-top: 1px solid var(--line); padding-top: 2rem; margin-bottom: 3rem; }
+.app .content-section h2, .app .place-detail .map-section h2 { font: 400 1.8rem/1.15 var(--display-font); letter-spacing: -.025em; color: var(--ink); margin: 0; }
+.app .content-section p { font-size: .9375rem; max-width: 75ch; }
+.app .mini-map { box-shadow: none; border-radius: 0; margin: 0; }
+.app .coordinates { grid-column: 2; font-size: .625rem; }
+.app .metadata { border-radius: 0; background: var(--surface); padding: 1.5rem; font-size: .875rem; }
+.app .image-overlay { z-index: 3000; background: #292921f5; }
+.app .overlay-content { max-height: 85dvh; width: min(1000px,90vw); }
+.app .expanded-image { max-height: 65dvh; width: 100%; border-radius: 0; box-shadow: none; }
+.app .overlay-controls { flex-wrap: wrap; justify-content: center; gap: .75rem; }
+.app .overlay-btn { min-height: 44px; border-radius: 0; font-size: .8125rem; }
+.app .close-btn { min-width: 44px; min-height: 44px; }
+.app .api-docs-header { background: var(--surface); color: var(--ink); padding-top: 3.5rem; box-shadow: none; border-bottom: 1px solid var(--line); }
+.app .api-docs-header h1 { margin-bottom: 1rem; }
+.app .api-docs-header .subtitle { text-align: left; color: var(--muted); font-size: .9375rem; margin-bottom: 2.5rem; }
+.app .tabs { justify-content: start; padding: 0; gap: .25rem; }
+.app .tabs button { border-radius: 0; color: var(--muted); background: transparent; padding: 1rem 1.5rem; font-size: .8125rem; border-bottom: 2px solid transparent; }
+.app .tabs button:hover, .app .tabs button.active { color: var(--red); background: var(--paper); border-bottom-color: var(--red); }
+.app .api-docs-content { max-width: 1400px; padding: 3rem var(--gutter) 5rem; }
+.app .terms-card, .app .info-card { background: var(--surface); border: 1px solid var(--line); border-left: 2px solid var(--red); border-radius: 0; }
+.app .terms-card h3 { color: var(--ink); font-size: 1rem; }
+.app .terms-card-icon { background: transparent; color: var(--red); }
+.app .terms-card-intro, .app .terms-card ul li, .app .terms-card-attribution, .app .terms-card blockquote { color: var(--muted); font-size: .8125rem; }
+.app .terms-card ul li strong { color: var(--ink); }
+.app .terms-card blockquote { background: var(--paper); border-radius: 0; }
+.app .doc-section h2 { font: 400 2.5rem/1.1 var(--display-font); color: var(--ink); border-bottom: 1px solid var(--line); padding-bottom: 1rem; letter-spacing: -.035em; }
+.app .doc-section h3, .app .example-section h2 { font: 400 1.75rem/1.2 var(--display-font); color: var(--ink); }
+.app .doc-section p { font-size: .9375rem; }
+.app .code-block, .app .data-table-wrapper, .app .endpoint-card { border-radius: 0; box-shadow: none; }
+.app .code-block pre, .app .code-block { background: var(--surface); }
+.app .code-label { background: var(--ink); font-size: .75rem; }
+.app .data-table th { background: var(--ink); }
+.app .data-table td { font-size: .8125rem; }
+.app .data-table-wrapper { overflow-x: auto; }
+.app .map-page { height: calc(100dvh - 140px); min-height: 450px; }
+.app .map-overlay-control { top: 1.5rem; max-width: 540px; }
+.app .map-page .search-container { border-radius: 0; background: var(--paper); border: 1px solid #a9a599; padding: .5rem 1rem; box-shadow: 0 4px 15px #29292118; backdrop-filter: none; }
+.app .map-page .search-container:focus-within { transform: none; outline: 2px solid var(--red); outline-offset: 2px; }
+.app .map-page .search-input { padding: .5rem 0; border: none; min-width: 0; font-size: .875rem; min-height: 44px; }
+.app .map-page .search-input:focus { outline: none; }
+.app .result-count-badge { background: var(--red); border-radius: 0; box-shadow: none; }
+.app .map-loading-overlay { background: #f7f4eddd; }
+.app .leaflet-popup-content-wrapper, .app .view-details-btn { border-radius: 0; }
+.app .leaflet-popup-content { font-family: var(--body-font); }
+.app .popup-info h3 { font-family: var(--display-font); }
+.app .marker-cluster-small, .app .marker-cluster-medium, .app .marker-cluster-large { background: #bf2b2430; }
+.app .marker-cluster-small div, .app .marker-cluster-medium div, .app .marker-cluster-large div { background: var(--red); color: var(--white); }
+@media (max-width: 1000px) { .app .results-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .app .about-section { column-gap: 2rem; } }
+@media (max-width: 700px) {
+  .app .search-page, .app .about-page, .app .place-detail { padding-block: 2.5rem 3.5rem; }
+  .app .search-page > .container > h1, .app .about-page h1, .app .place-detail h1, .app .api-docs-header h1 { font-size: clamp(2.5rem, 10vw, 4rem); }
+  .app .search-controls { padding: 1rem; }
+  .app .main-search-bar { flex-direction: column; align-items: stretch; gap: .75rem; }
+  .app .advanced-toggle { justify-content: space-between; height: auto; min-height: 48px; padding: .75rem 1rem; }
+  .app .filters-grid { grid-template-columns: 1fr; }
+  .app .search-header-row { align-items: start; gap: 1rem; flex-direction: column; }
+  .app .results-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .app .result-card-image { aspect-ratio: 3/2; }
+  .app .disclaimer-card { padding: 1rem; }
+  .app .disclaimer-header { gap: .75rem; }
+  .app .disclaimer-title { font-size: .75rem; }
+  .app .about-section, .app .content-section, .app .place-detail .map-section { display: block; padding-block: 1.75rem; margin-bottom: 0; }
+  .app .about-section h2, .app .content-section h2, .app .place-detail .map-section h2 { margin-bottom: 1.25rem; font-size: 1.7rem; }
+  .app .about-section p, .app .about-section ul { margin-bottom: 1rem; }
+  .app .images-gallery { margin-bottom: 2rem; }
+  .app .gallery-double .image-trigger { width: 100%; }
+  .app .place-detail .disclaimer-card { margin-top: 2rem; }
+  .app .api-docs-header { padding-top: 2.5rem; }
+  .app .api-docs-content { padding-top: 2rem; }
+  .app .tabs { gap: 0; }
+  .app .tabs button { flex: 1 1 50%; padding: .875rem .5rem; }
+  .app .terms-card { padding: 1.25rem; }
+  .app .map-page { height: calc(100dvh - 123px); }
+}
+
+.app .image-overlay { border: 0; margin: 0; max-width: none; max-height: none; color: var(--paper); }
+.route-loading { padding-block: 5rem; min-height: 50vh; color: var(--muted); }
+
+/* Shared archive notices replace the former per-page warning boxes. */
+.app .search-disclaimer { max-width: none; margin-bottom: 2rem; }
+.app .disclaimer-header { display: flex; align-items: start; gap: 1rem; }
+.app .disclaimer-icon { display: flex; align-items: center; justify-content: center; }
+.app .disclaimer-text-block { flex: 1; min-width: 0; }
+.app .disclaimer-title { margin-bottom: .25rem; font-weight: 600; }
+.app .disclaimer-toggle { display: inline-flex; align-items: center; gap: .5rem; background: transparent; border: 0; font-weight: 500; }
+.app .disclaimer-toggle .chevron-up { transform: rotate(180deg); }
+.app .disclaimer-details { border-top: 1px solid var(--line); margin-top: .75rem; padding-top: 1rem; }
+.app .disclaimer-item { margin-bottom: 1rem; }
+.app .disclaimer-item-title { font-size: .8125rem; font-weight: 600; }
+.app .disclaimer-item p { font-size: .8125rem; }
+.app .disclaimer-source { border-top: 1px solid var(--line); }
+.app .download-button { border-radius: 0; background: var(--red); box-shadow: none; font-size: .8125rem; }
+.app .download-button:hover { background: var(--red-dark); transform: none; box-shadow: none; }
+.app .data-table { background: var(--white); }
+.app .data-table thead { background: var(--ink); }
+
+.app .place-detail h2.disclaimer-title { font: 600 .8125rem/1.5 var(--body-font); color: var(--ink); margin: 0 0 .25rem; }

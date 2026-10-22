@@ -177,3 +177,6 @@ public/assets/
 public/index.html
 public/*.js
 public/*.css
+
+# Generated Worker frontend; source assets live in website-src/public.
+/public/

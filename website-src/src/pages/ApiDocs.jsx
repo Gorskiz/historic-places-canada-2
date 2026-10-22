@@ -6,15 +6,32 @@ import './ApiDocs.css'
 function ApiDocs({ language }) {
   const [activeTab, setActiveTab] = useState('overview')
   const [redocReady, setRedocReady] = useState(Boolean(window.Redoc))
+  const [redocError, setRedocError] = useState(false)
 
   useEffect(() => {
-    // The page can render before the deferred documentation script arrives.
-    const script = document.getElementById('api-reference-script')
-    const onLoad = () => setRedocReady(Boolean(window.Redoc))
-    onLoad()
+    // Load the documentation renderer only when a visitor requests the reference.
+    if (activeTab !== 'reference' || window.Redoc) {
+      if (window.Redoc) setRedocReady(true)
+      return
+    }
+    let script = document.getElementById('api-reference-script')
+    if (!script) {
+      script = document.createElement('script')
+      script.id = 'api-reference-script'
+      // Pin the classic v2 API used below; the latest CDN alias now serves ESM v3.
+      script.src = 'https://cdn.redoc.ly/redoc/v2.5.3/bundles/redoc.standalone.js'
+      script.async = true
+      document.head.appendChild(script)
+    }
+    const onLoad = () => {
+      setRedocReady(Boolean(window.Redoc))
+      setRedocError(!window.Redoc)
+    }
+    const onError = () => setRedocError(true)
     script?.addEventListener('load', onLoad)
-    return () => script?.removeEventListener('load', onLoad)
-  }, [])
+    script?.addEventListener('error', onError)
+    return () => { script?.removeEventListener('load', onLoad); script?.removeEventListener('error', onError) }
+  }, [activeTab])
 
   useEffect(() => {
     // Initialize ReDoc when the reference tab is active
@@ -52,7 +69,7 @@ function ApiDocs({ language }) {
                 theme: {
                   colors: {
                     primary: {
-                      main: '#c82333'
+                      main: '#bf2b24'
                     },
                     success: {
                       main: '#28a745'
@@ -133,7 +150,7 @@ function ApiDocs({ language }) {
                     // Scroll to target
                     window.scrollTo({
                       top: targetPosition,
-                      behavior: 'smooth'
+                      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
                     })
                   } else {
                     console.log('Target not found for ID:', targetId)
@@ -497,9 +514,9 @@ print(data['places'])`,
   return (
     <div className="api-docs-page">
       <SEO
+        lang={language}
         title={t.title}
         description={t.subtitle}
-        language={language}
       />
 
       <header className="api-docs-header">
@@ -630,6 +647,9 @@ print(data['places'])`,
                 {t.downloadSpec}
               </a>
             </div>
+            {!redocReady && <p role="status">{redocError
+              ? (language === 'en' ? 'The interactive reference could not load. You can still download the specification above.' : 'La référence interactive est indisponible. Vous pouvez télécharger la spécification ci-dessus.')
+              : (language === 'en' ? 'Loading the interactive reference…' : 'Chargement de la référence interactive…')}</p>}
             <div id="redoc-container"></div>
           </div>
         )}
