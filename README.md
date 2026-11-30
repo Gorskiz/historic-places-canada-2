@@ -26,6 +26,8 @@ We've implemented features that modern users expect:
 *   **📱 Mobile First**: A responsive design that looks great on your phone, tablet, or desktop.
 *   **🔓 Open Data**: The entire database is available for download for educational and research use. Attribution to the Canadian Register of Historic Places is required; commercial use is not permitted.
 
+[Download the bilingual preservation sample](https://github.com/Gorskiz/historic-places-canada-2/releases/tag/bilingual-sample-v1). It covers one place per province and territory and includes source attribution, checksums, and an offline SQLite restore and search tool.
+
 ## 🛠️ Tech Stack
 
 Built on the Edge for speed and reliability:
