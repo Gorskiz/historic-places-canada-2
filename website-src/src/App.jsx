@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route, Link, NavLink, useLocation } from 'react-router-dom'
+import ArrowUpRight from './components/ArrowUpRight'
 import { useState, useEffect, lazy, Suspense } from 'react'
 import ScrollToTop from './components/ScrollToTop'
 import SEO from './components/SEO'
@@ -26,7 +27,7 @@ function Site({ language, setLanguage }) {
   const links = [['/search', fr ? 'Les lieux' : 'Explore places'], ['/map', fr ? 'La carte' : 'The map'], ['/about', fr ? 'Le projet' : 'Our story'], ['/docs', 'API']]
   return <div className="app">
     <a className="skip-link" href="#main-content">{fr ? 'Aller au contenu' : 'Skip to content'}</a>
-    <div className="site-note"><div className="container"><span>{fr ? 'Le patrimoine nous appartient. Son avenir aussi.' : 'Our heritage belongs to everyone. So does its future.'}</span><span>{fr ? 'Un projet communautaire indépendant' : 'An independent community project'} <span aria-hidden="true">↗</span></span></div></div>
+    <div className="site-note"><div className="container"><span>{fr ? 'Le patrimoine nous appartient. Son avenir aussi.' : 'Our heritage belongs to everyone. So does its future.'}</span><span>{fr ? 'Un projet communautaire indépendant' : 'An independent community project'} <ArrowUpRight /></span></div></div>
     <header className="header">
       <div className="container header-content">
         <Link to="/" className="logo" aria-label={fr ? 'Lieux patrimoniaux Canada — accueil' : 'Historic Places Canada — home'}>
@@ -36,7 +37,7 @@ function Site({ language, setLanguage }) {
         <button className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="site-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? (fr ? 'Fermer' : 'Close') : 'Menu'} <span aria-hidden="true">{menuOpen ? '−' : '+'}</span></button>
         <nav id="site-navigation" className={`nav ${menuOpen ? 'is-open' : ''}`} aria-label={fr ? 'Navigation principale' : 'Main navigation'}>
           {links.map(([path, label]) => <NavLink key={path} to={path}>{label}</NavLink>)}
-          <button onClick={() => setLanguage(fr ? 'en' : 'fr')} className="lang-toggle" aria-label={fr ? 'Switch to English' : 'Passer en français'} lang={fr ? 'en' : 'fr'}>{fr ? 'EN' : 'FR'} <span aria-hidden="true">↗</span></button>
+          <button onClick={() => setLanguage(fr ? 'en' : 'fr')} className="lang-toggle" aria-label={fr ? 'Switch to English' : 'Passer en français'} lang={fr ? 'en' : 'fr'}>{fr ? 'EN' : 'FR'} <ArrowUpRight /></button>
         </nav>
       </div>
     </header>
@@ -48,12 +49,12 @@ function Site({ language, setLanguage }) {
         <Route path="/place/:id" element={<PlaceDetail language={language} />} />
         <Route path="/about" element={<About language={language} />} />
         <Route path="/docs" element={<ApiDocs language={language} />} />
-        <Route path="*" element={<div className="container not-found"><SEO title={fr ? 'Lieu introuvable' : 'Page not found'} lang={language} /><span className="eyebrow">404 / {fr ? 'Hors des sentiers' : 'Off the beaten path'}</span><h1>{fr ? 'Une autre histoire vous attend.' : 'There’s more history to find.'}</h1><p>{fr ? 'Cette page est introuvable. Retrouvez votre chemin dans le registre.' : 'We couldn’t find this page. Find your way back into the collection.'}</p><Link className="button" to="/search">{fr ? 'Explorer les lieux' : 'Explore the places'} <span aria-hidden="true">↗</span></Link></div>} />
+        <Route path="*" element={<div className="container not-found"><SEO title={fr ? 'Lieu introuvable' : 'Page not found'} lang={language} /><span className="eyebrow">404 / {fr ? 'Hors des sentiers' : 'Off the beaten path'}</span><h1>{fr ? 'Une autre histoire vous attend.' : 'There’s more history to find.'}</h1><p>{fr ? 'Cette page est introuvable. Retrouvez votre chemin dans le registre.' : 'We couldn’t find this page. Find your way back into the collection.'}</p><Link className="button" to="/search">{fr ? 'Explorer les lieux' : 'Explore the places'} <ArrowUpRight /></Link></div>} />
       </Routes></Suspense>
     </main>
     <footer className="footer"><div className="container">
       <div className="footer-top"><Link to="/" className="footer-title">{fr ? 'Une histoire à' : 'A past worth'}<br /><em>{fr ? 'transmettre.' : 'passing on.'}</em></Link><div><span className="eyebrow">{fr ? 'Gardons notre histoire accessible.' : 'Keeping our history within reach.'}</span><p>{fr ? 'Un registre préservé par la communauté, pour les générations à venir.' : 'A community-preserved record of the places that shaped us. For the generations ahead.'}</p></div></div>
-      <div className="footer-bottom"><p>© {new Date().getFullYear()} Historic Places Canada 2<br /><span>{fr ? 'Source : Registre canadien des lieux patrimoniaux' : 'Source: Canadian Register of Historic Places'}</span></p><div className="footer-links"><Link to="/about">{fr ? 'Le projet' : 'About the project'}</Link><Link to="/docs">{fr ? 'Documentation API' : 'API documentation'}</Link><a href={`${REPO}/releases/tag/v1.0`} target="_blank" rel="noreferrer">{fr ? 'Télécharger les données' : 'Download the data'} ↗</a><a href={REPO} target="_blank" rel="noreferrer">GitHub ↗</a></div></div>
+      <div className="footer-bottom"><p>© {new Date().getFullYear()} Historic Places Canada 2<br /><span>{fr ? 'Source : Registre canadien des lieux patrimoniaux' : 'Source: Canadian Register of Historic Places'}</span></p><div className="footer-links"><Link to="/about">{fr ? 'Le projet' : 'About the project'}</Link><Link to="/docs">{fr ? 'Documentation API' : 'API documentation'}</Link><a href={`${REPO}/releases/tag/v1.0`} target="_blank" rel="noreferrer"><span>{fr ? 'Télécharger les données' : 'Download the data'} <ArrowUpRight /></span></a><a href={REPO} target="_blank" rel="noreferrer"><span>GitHub <ArrowUpRight /></span></a></div></div>
     </div></footer>
   </div>
 }

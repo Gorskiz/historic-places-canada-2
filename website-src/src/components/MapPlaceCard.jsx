@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import ArrowUpRight from './ArrowUpRight'
 import { Link } from 'react-router-dom'
 import { useMap } from 'react-leaflet'
 import { config } from '../config'
@@ -61,14 +62,14 @@ export default function MapPlaceCard({ place, language, cache }) {
         </div>
       </figcaption>
     </figure> : <div className="map-photo-empty" role="status">
-      <span aria-hidden="true">↗</span>
+      <ArrowUpRight />
       {!photos && !failed ? (fr ? 'Ouverture des archives…' : 'Opening the archive…') : failed ? (fr ? 'Photos indisponibles pour le moment.' : 'Photos are temporarily unavailable.') : (fr ? 'Une histoire à découvrir.' : 'A story waiting to be discovered.')}
     </div>}
     <div className="map-card-info">
       <span className="eyebrow">{fr ? 'Lieu patrimonial' : 'Historic place'}</span>
       <h2>{place.name}</h2>
       {location && <p>{location}</p>}
-      <Link to={`/place/${place.id}`} className="map-card-link">{fr ? 'Découvrir ce lieu' : 'Discover this place'} <span aria-hidden="true">↗</span></Link>
+      <Link to={`/place/${place.id}`} className="map-card-link">{fr ? 'Découvrir ce lieu' : 'Discover this place'} <ArrowUpRight /></Link>
     </div>
   </article>
 }

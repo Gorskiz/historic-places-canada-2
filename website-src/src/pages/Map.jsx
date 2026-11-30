@@ -45,7 +45,7 @@ function MapView({ places, query, reset, label }) {
     } else if (!query) map.fitBounds(CANADA, { padding: [24, 24], animate: false })
   }, [map, places, query, reset])
   return <div className="map-reset-control leaflet-top leaflet-right">
-    <button type="button" onClick={() => { map.closePopup(); map.fitBounds(CANADA, { padding: [24, 24], animate: false }) }}>{label} <span aria-hidden="true">↗</span></button>
+    <button type="button" onClick={() => { map.closePopup(); map.fitBounds(CANADA, { padding: [24, 24], animate: false }) }}>{label} <ArrowUpRight /></button>
   </div>
 }
 
@@ -127,7 +127,7 @@ function Map({ language }) {
     <div className={`map-container-wrapper${activeId !== null ? ' has-selection' : ''}`}>
       {(loading || error || !filteredPlaces.length) && <div className={`map-message ${loading ? 'is-loading' : ''}`} role="status">
         <p>{loading ? t.loading : error ? t.error : t.empty}</p>
-        {error && <button type="button" onClick={() => setRetry(value => value + 1)}>{t.retry} ↗</button>}
+        {error && <button type="button" onClick={() => setRetry(value => value + 1)}>{t.retry} <ArrowUpRight /></button>}
       </div>}
       <MapContainer center={[55, -96]} zoom={4} zoomControl={false} minZoom={3}
         maxBounds={[[30, -170], [85, -40]]} className="heritage-map" aria-label={fr ? 'Carte des lieux patrimoniaux' : 'Map of historic places'}>
@@ -143,3 +143,4 @@ function Map({ language }) {
 }
 
 export default Map
+import ArrowUpRight from '../components/ArrowUpRight'

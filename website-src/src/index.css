@@ -22,6 +22,7 @@ button { cursor: pointer; }
 button:disabled { cursor: wait; }
 img { display: block; max-width: 100%; height: auto; }
 svg { flex-shrink: 0; }
+.arrow-up-right { vertical-align: -.125em; }
 h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
 code, pre { font-family: 'Cascadia Code', Consolas, monospace; }
