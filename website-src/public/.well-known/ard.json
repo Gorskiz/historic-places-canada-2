@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:historicplaces2.ca:openapi",
+      "displayName": "Historic Places Canada OpenAPI specification",
+      "type": "application/json",
+      "url": "https://historicplaces2.ca/openapi.json",
+      "representativeQueries": [
+        "How can I search Canadian historic places by province using the API?",
+        "Comment obtenir les coordonnées des lieux patrimoniaux du Canada par API ?"
+      ]
+    }
+  ]
+}

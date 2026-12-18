@@ -30,14 +30,14 @@ function Site({ language, setLanguage }) {
     <div className="site-note"><div className="container"><span>{fr ? 'Le patrimoine nous appartient. Son avenir aussi.' : 'Our heritage belongs to everyone. So does its future.'}</span><span>{fr ? 'Un projet communautaire indépendant' : 'An independent community project'} <ArrowUpRight /></span></div></div>
     <header className="header">
       <div className="container header-content">
-        <Link to="/" className="logo" aria-label={fr ? 'Lieux patrimoniaux Canada — accueil' : 'Historic Places Canada — home'}>
+        <Link to="/" className="logo">
           <img src="/maple-leaf.svg" alt="" width="38" height="42" className="logo-icon" />
           <span className="wordmark">{fr ? 'Lieux patrimoniaux' : 'Historic Places'}<span>Canada<sup>2</sup><small>{fr ? 'LE REGISTRE COMMUNAUTAIRE' : 'THE COMMUNITY REGISTER'}</small></span></span>
         </Link>
         <button className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="site-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? (fr ? 'Fermer' : 'Close') : 'Menu'} <span aria-hidden="true">{menuOpen ? '−' : '+'}</span></button>
         <nav id="site-navigation" className={`nav ${menuOpen ? 'is-open' : ''}`} aria-label={fr ? 'Navigation principale' : 'Main navigation'}>
           {links.map(([path, label]) => <NavLink key={path} to={path}>{label}</NavLink>)}
-          <button onClick={() => setLanguage(fr ? 'en' : 'fr')} className="lang-toggle" aria-label={fr ? 'Switch to English' : 'Passer en français'} lang={fr ? 'en' : 'fr'}>{fr ? 'EN' : 'FR'} <ArrowUpRight /></button>
+          <button onClick={() => setLanguage(fr ? 'en' : 'fr')} className="lang-toggle" aria-label={fr ? 'EN — Switch to English' : 'FR — Passer en français'} lang={fr ? 'en' : 'fr'}>{fr ? 'EN' : 'FR'} <ArrowUpRight /></button>
         </nav>
       </div>
     </header>
