@@ -3,7 +3,7 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: /sitemap.xml
+Sitemap: https://historicplaces2.ca/sitemap.xml
 
 # Crawl-delay (be gentle with our server)
 Crawl-delay: 1

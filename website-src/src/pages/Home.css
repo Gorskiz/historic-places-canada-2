@@ -28,7 +28,7 @@
 .collection-card p.collection-credit { font-size: .625rem; margin-top: 1rem; line-height: 1.5; }
 .map-invitation { background: var(--red); color: var(--paper); overflow: hidden; }
 .map-invitation-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; padding-block: 5rem; }
-.map-invitation .eyebrow { color: #f7d6c9; }
+.map-invitation .eyebrow { color: #ffe6db; }
 .map-invitation h2 em { color: #f7d6c9; }
 .map-invitation p { font-size: .875rem; color: #f7e2d8; max-width: 365px; margin-block: 1.5rem 2rem; }
 .map-invitation .button { border-color: var(--paper); background: var(--paper); color: var(--red); }

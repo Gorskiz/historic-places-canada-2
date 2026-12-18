@@ -1,0 +1,14 @@
+# Historic Places Canada 2
+
+> An independent community register of historic places across Canada, available in English and French.
+
+## Explore
+
+- [Search the register](https://historicplaces2.ca/search)
+- [Browse the map](https://historicplaces2.ca/map)
+- [About the project](https://historicplaces2.ca/about)
+
+## Data
+
+- [API documentation](https://historicplaces2.ca/docs)
+- [OpenAPI specification](https://historicplaces2.ca/openapi.json)
